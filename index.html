@@ -41,14 +41,11 @@ button:disabled{opacity:.5}
 
 <div class="box" id="out" aria-live="polite">التصحيح هيظهر هنا.</div>
 
-<div class="box">
-<label for="key">مفتاح Gemini (للتجربة بس، بيتحفظ على جهازك)</label>
-<input id="key" type="password" autocomplete="off">
-</div>
 </main>
 <script>
+try{localStorage.removeItem('k')}catch(e){}
 const $=id=>document.getElementById(id);
-try{$('key').value=localStorage.getItem('k')||''}catch(e){}
+const SERVER='https://morning-snow-4f15.okio862007.workers.dev/';
 let left=600,timer;
 $('essay').oninput=()=>{
   $('count').textContent=($('essay').value.trim().match(/\S+/g)||[]).length;
@@ -58,30 +55,15 @@ $('essay').oninput=()=>{
   },1000);
 };
 $('go').onclick=async()=>{
-  const key=$('key').value.trim(),essay=$('essay').value.trim(),out=$('out');
+  const essay=$('essay').value.trim(),out=$('out');
   if(!essay){out.textContent='اكتب إجابتك الأول.';return}
-  if(!key){out.textContent='حط مفتاح Gemini في الخانة اللي تحت.';return}
-  try{localStorage.setItem('k',key)}catch(e){}
   $('go').disabled=true;out.textContent='بصحّح...';
-  const prompt=`You are a TOEFL iBT writing tutor (2026 format, Writing for an Academic Discussion).
-Question: ${document.querySelector('.q').innerText}
-Student answer: """${essay}"""
-Reply in Egyptian Arabic, plain text without markdown: 1) estimated band from 1 to 6 (say it is an estimate) 2) strengths 3) each important mistake with its correction 4) an improved version in English 5) one tip.`;
   try{
-    let res;
-    for(const m of ['gemini-3.8-flash','gemini-3.5-flash-lite']){
-      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{
-        method:'POST',
-        headers:{'Content-Type':'application/json','x-goog-api-key':key},
-        body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
-      });
-      if(res.ok)break;
-    }
+    const res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({essay})});
     const data=await res.json();
-    if(!res.ok)throw new Error(data.error?.message||res.status);
-    out.textContent=data.candidates[0].content.parts.map(p=>p.text||'').join('');
+    out.textContent=data.text||data.error;
   }catch(e){
-    out.textContent='التصحيح ما اشتغلش. اتأكد من المفتاح والنت وجرّب تاني.\n'+e.message;
+    out.textContent='التصحيح ما اشتغلش. اتأكد من النت وجرّب تاني.';
   }
   $('go').disabled=false;
 };
