@@ -1,72 +1,30 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مصحح الكتابة لامتحان TOEFL</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUILLEO | تدريب كتابة TOEFL</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef3f8;--paper:#fff;--ink:#14263f;--blue:#1f5fd6;--mark:#ffe27a;--line:#cfdbe8}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a2b;--paper:#17253a;--ink:#e8eef7;--blue:#6e9cff;--mark:#6b5710;--line:#2c3f5c}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Tahoma,sans-serif}
-main{max-width:720px;margin:auto;padding:32px 18px}
-h1{font-size:2rem;margin:0 0 4px}
-.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}
-.q{direction:ltr;text-align:left;border-left:5px solid var(--mark);padding-left:14px}
-input,textarea{width:100%;background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;direction:ltr}
-textarea{min-height:240px;resize:vertical}
-button{background:var(--blue);color:var(--paper);border:0;border-radius:8px;padding:10px 26px;font:600 1rem Cairo,sans-serif;cursor:pointer}
-button:disabled{opacity:.5}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-#out{white-space:pre-wrap}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Tahoma,sans-serif}main{max-width:760px;margin:auto;padding:32px 18px}h1{font-size:2rem;margin:0}.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}.q{direction:ltr;text-align:left;border-left:5px solid var(--mark);padding-left:14px}.q p{margin:.5em 0}select,textarea{width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}textarea{min-height:230px;resize:vertical;direction:ltr;text-align:left}button{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 22px;font:600 1rem Cairo,sans-serif;cursor:pointer}button:disabled{opacity:.55}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}#out{white-space:pre-wrap}.muted{opacity:.75;font-size:.92rem}
 </style>
-</head>
-<body>
-<main>
-<h1>اكتب، وشوف غلطك فين</h1>
-<p>تدريب على سؤال المناقشة الأكاديمية في TOEFL، والتصحيح بالعربي.</p>
-
-<div class="box q">
-<p><b>Professor:</b> Some people think university students should take classes outside their major. Others believe they should focus only on their field. What is your opinion, and why? Write at least 100 words.</p>
-</div>
-
-<div class="box">
-<textarea id="essay" placeholder="Write your answer here..." aria-label="إجابتك"></textarea>
-<div class="row">
-<span><span id="count">0</span> كلمة، والوقت <span id="time">10:00</span></span>
-<button id="go">صحّح إجابتي</button>
-</div>
-</div>
-
-<div class="box" id="out" aria-live="polite">التصحيح هيظهر هنا.</div>
-
-</main>
+</head><body><main>
+<h1>اكتب، وشوف غلطك فين</h1><p>تدريب كتابة TOEFL: رتّب جملة، اكتب إيميل، أو شارك في مناقشة أكاديمية.</p>
+<div class="box"><label for="task"><b>اختار نوع التدريب</b></label><select id="task"><option value="sentence">Build a Sentence · ترتيب جملة</option><option value="email">Write an Email · كتابة إيميل</option><option value="discussion">Academic Discussion · مناقشة أكاديمية</option></select><p class="muted" id="timing"></p></div>
+<div class="box q" id="question"></div>
+<div class="box"><textarea id="essay" placeholder="Write your answer here..." aria-label="إجابتك"></textarea><div class="row"><span><span id="count">0</span> كلمة · الوقت <span id="time">06:00</span></span><button id="go">صحّح إجابتي</button></div></div>
+<div class="box" id="out" aria-live="polite">اختار تدريب واكتب إجابتك.</div></main>
 <script>
-try{localStorage.removeItem('k')}catch(e){}
-const $=id=>document.getElementById(id);
-const SERVER='https://morning-snow-4f15.okio862007.workers.dev/';
-let left=600,timer;
-$('essay').oninput=()=>{
-  $('count').textContent=($('essay').value.trim().match(/\S+/g)||[]).length;
-  if(!timer)timer=setInterval(()=>{
-    if(left>0)left--;
-    $('time').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
-  },1000);
+const tasks={
+ sentence:{seconds:360,tip:'الوقت المقترح: 6 دقائق. كوّن الجملة من كل الكلمات مرة واحدة.',q:'Build a Sentence\nPut the words in the correct order.\n\nThe professor said the assignment was due Friday.\n_____ _____ _____ _____ _____ _____ _____ the final draft.\nasked / submit / when / us / she / to / we should'},
+ email:{seconds:420,tip:'الوقت المقترح: 7 دقائق. غطِّ النقاط الثلاث واكتب جملًا كاملة.',q:'Write an Email\nYou borrowed a book from your university library, but noticed that several pages are missing. You need the book for a class project next week.\n\nWrite an email to the librarian. In your email:\n• Explain the problem with the book.\n• Say when and why you need it.\n• Ask for a replacement or another solution.\n\nWrite as much as you can in complete sentences. Include a greeting and a closing.'},
+ discussion:{seconds:600,tip:'الوقت المقترح: 10 دقائق. اكتب 100 كلمة على الأقل، وشارك برأي مدعوم ومساهمة جديدة.',q:'Write for an Academic Discussion\nProfessor: In our class, we are discussing how cities should use public spaces. Some people support building more parks, while others prefer spaces for sports and community events. Which use should cities prioritize, and why?\n\nMaya: Parks can improve public health and give residents a quiet place to relax.\n\nLeo: Sports facilities bring neighbors together and encourage people to exercise.\n\nWrite a post giving your view. Respond to the discussion in your own words and support your opinion with a reason or example. Write at least 100 words.'}
 };
-$('go').onclick=async()=>{
-  const essay=$('essay').value.trim(),out=$('out');
-  if(!essay){out.textContent='اكتب إجابتك الأول.';return}
-  $('go').disabled=true;out.textContent='بصحّح...';
-  try{
-    const res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({essay})});
-    const data=await res.json();
-    out.textContent=data.text||data.error;
-  }catch(e){
-    out.textContent='التصحيح ما اشتغلش. اتأكد من النت وجرّب تاني.';
-  }
-  $('go').disabled=false;
-};
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);const SERVER='https://morning-snow-4f15.okio862007.workers.dev/';let left=360,timer;
+function reset(){const t=tasks[$('task').value];$('question').textContent=t.q;$('timing').textContent=t.tip;$('essay').value='';$('count').textContent='0';left=t.seconds;clock();$('out').textContent='اكتب إجابتك ثم اضغط «صحّح إجابتي».';if(timer){clearInterval(timer);timer=null}}
+function clock(){$('time').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+$('task').onchange=reset;$('essay').oninput=()=>{$('count').textContent=($('essay').value.trim().match(/\S+/g)||[]).length;if(!timer)timer=setInterval(()=>{if(left>0)left--;clock()},1000)};
+$('go').onclick=async()=>{const essay=$('essay').value.trim(),out=$('out'),taskType=$('task').value;if(!essay){out.textContent='اكتب إجابتك الأول.';return}if(taskType==='discussion'&&essay.split(/\s+/).length<100){out.textContent='المطلوب في هذا التدريب 100 كلمة على الأقل. كمّل إجابتك قبل التصحيح.';return}$('go').disabled=true;out.textContent='بصحّح...';try{const res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({essay,taskType,question:tasks[taskType].q})});const data=await res.json();out.textContent=data.text||data.error||'التصحيح غير متاح.'}catch(e){out.textContent='التصحيح ما اشتغلش. اتأكد من النت وجرّب تاني.'}$('go').disabled=false};
+reset();
+</script></body></html>
