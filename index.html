@@ -54,7 +54,7 @@ function clock(){$('time').textContent=Math.floor(left/60)+':'+String(left%60).p
 $('task').onchange=reset;$('essay').oninput=()=>{$('count').textContent=($('essay').value.trim().match(/\S+/g)||[]).length;if(!timer)timer=setInterval(()=>{if(left>0)left--;clock()},1000)};
 $('go').onclick=()=>runCheck();async function runCheck(){const taskType=$('task').value,essay=(taskType==='sentence'?Array.from(document.querySelectorAll('.drop-slot')).map(s=>s.textContent.trim()).join(' '):$('essay').value).trim(),out=$('out');if(!essay){out.textContent='اكتب إجابتك الأول.';return}if(taskType==='discussion'&&essay.split(/\s+/).length<100){out.textContent='المطلوب في هذا التدريب 100 كلمة على الأقل. كمّل إجابتك قبل التصحيح.';return}$('go').disabled=true;out.textContent='بصحّح...';try{const res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({essay,taskType,question:tasks[taskType].q})});const data=await res.json();out.textContent=data.text||data.error||'التصحيح غير متاح.';if(data.text)recordPractice(data.text)}catch(e){out.textContent='التصحيح ما اشتغلش. اتأكد من النت وجرّب تاني.'}$('go').disabled=false};
 document.addEventListener('click',e=>{if(e.target.id==='sentenceGo')runCheck()});
-reset();</script></body></html>
+reset();}catch(error){const q=document.getElementById('question');if(q)q.textContent='Exercise error: '+error.message;console.error(error)}})();</script></body></html>
 
 
 
