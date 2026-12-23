@@ -28,7 +28,7 @@ const L=(a,e)=>document.documentElement.lang==='en'?e:a,$=id=>document.getElemen
 const SERVER='https://morning-snow-4f15.okio862007.workers.dev/';
 const SEC={sentence:360,email:420,discussion:600};
 const TIP={sentence:['رتّب كل الكلمات لتكوين جملة. دوس على الكلمة أو اسحبها.','Use all the words to build one sentence. Tap or drag.'],email:['7 دقائق. غطِّ كل المطلوب واكتب جملًا كاملة.','7 minutes. Cover every point in complete sentences.'],discussion:['10 دقائق. اكتب 100 كلمة على الأقل.','10 minutes. Write at least 100 words.']};
-let type='sentence',left=0,timer=null,done=0,finished=false,token=0;
+let type=['email','discussion'].includes(location.hash.slice(1))?location.hash.slice(1):'sentence',left=0,timer=null,done=0,finished=false,token=0;
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const pos=get('quillio-position',{sentence:0,email:0,discussion:0});
 const el=(tag,text,parent,cls)=>{const x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;parent?.append(x);return x};
@@ -117,4 +117,4 @@ show();load();
 .writing-area .dd-list{position:absolute;z-index:5;left:0;right:0;margin-top:6px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px #0003}
 .writing-area .dd-list button{border:0}.writing-area .dd-list button:hover{background:var(--teal);color:#fff}
 @media(max-width:600px){.top{flex-wrap:wrap!important;height:auto!important;gap:8px}.nav{order:3;width:100%!important;max-width:100%;overflow-x:auto}}
-</style><script>if(typeof T!=='undefined'){T.push(['ابدأ أول تدريب','Start your first practice'],[' يوم',' days']);if(localStorage.getItem('quillio-language')==='en')setLanguage(true)}</script></body></html>
+</style><script>if(typeof T!=='undefined'){T.push(['ابدأ أول تدريب','Start your first practice'],[' يوم',' days']);if(localStorage.getItem('quillio-language')==='en')setLanguage(true)}</script><script src="app.js"></script></body></html>

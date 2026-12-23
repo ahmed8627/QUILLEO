@@ -27,7 +27,15 @@ localStorage.setItem('quillio-gender','male');
 .writing-area .dd-list{position:absolute;z-index:5;left:0;right:0;margin-top:6px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px #0003}
 .writing-area .dd-list button{border:0}.writing-area .dd-list button:hover{background:var(--teal);color:#fff}
 @media(max-width:600px){.top{flex-wrap:wrap!important;height:auto!important;gap:8px}.nav{order:3;width:100%!important;max-width:100%;overflow-x:auto}}
-</style><script>if(typeof T!=='undefined'){T.push(['ابدأ أول تدريب','Start your first practice'],[' يوم',' days']);if(localStorage.getItem('quillio-language')==='en')setLanguage(true)}</script></body></html>
+</style><script>if(typeof T!=='undefined'){T.push(['ابدأ أول تدريب','Start your first practice'],[' يوم',' days']);if(localStorage.getItem('quillio-language')==='en')setLanguage(true)}</script><script>(()=>{const a=document.querySelector('article');if(!a)return;
+const head=[...a.children].slice(0,2);if(head.some(x=>/coming soon|قريب/i.test(x.textContent)))return;
+a.replaceChildren(...head);
+const make=()=>{const en=document.documentElement.lang==='en';a.querySelectorAll('.tile').forEach(x=>x.remove());
+[['words','Complete the Words','مبتدئ','Easy',8],['daily','Read in Daily Life','مبتدئ','Easy',8],['academic','Academic Passage','مستوى متوسط','Intermediate',12]].forEach(([k,t,ar,e,m])=>{const d=document.createElement('div');d.className='tile';d.dataset.own='1';d.innerHTML='<b></b><p></p><a class="btn"></a>';const[h,p,l]=d.children;h.textContent=t;p.textContent=en?e+' · '+m+' min':ar+' · '+m+' دقايق';l.href='reading.html#'+k;l.textContent=en?'Start practice':'ابدأ التدريب';a.append(d)})};
+make();new MutationObserver(()=>setTimeout(make,0)).observe(document.documentElement,{attributeFilter:['lang']});})();</script><script>(()=>{const a=document.querySelectorAll('article')[3];if(!a)return;const head=[...a.children].slice(0,2);a.replaceChildren(...head);
+const make=()=>{const en=document.documentElement.lang==='en';a.querySelectorAll('.tile').forEach(x=>x.remove());
+[['sentence','Build a Sentence','مبتدئ','Easy',6],['email','Write an Email','مستوى متوسط','Intermediate',7],['discussion','Academic Discussion','مستوى متقدم','Advanced',10]].forEach(([k,t,ar,e,m])=>{const d=document.createElement('div');d.className='tile';d.dataset.own='1';d.innerHTML='<b></b><p></p><a class="btn"></a>';const[h,p,l]=d.children;h.textContent=t;p.textContent=en?e+' · '+m+' min':ar+' · '+m+' دقايق';l.href='writing.html#'+k;l.textContent=en?'Start practice':'ابدأ التدريب';a.append(d)})};
+make();new MutationObserver(()=>setTimeout(make,0)).observe(document.documentElement,{attributeFilter:['lang']});})();</script><script src="app.js"></script></body></html>
 
 
 
