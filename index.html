@@ -54,4 +54,49 @@ localStorage.setItem('quillio-gender','male');
 
 
 
+<script>
+(()=>{const bank=document.getElementById('bank'),slots=document.getElementById('slots'),out=document.getElementById('out');let selected=null,current=0;
+const qs=[
+{before:'The teacher',after:'every morning.',words:['who','arrives','early','helps','the','students'],answer:'who arrives early helps the students',tip:'Relative clause: who describes a person.'},
+{before:'I watched a',after:'for class.',words:['video','which','helped','me','review'],answer:'video which helped me review',tip:'Relative clause: which describes a thing.'},
+{before:'This is the library',after:'.',words:['where','I','study','after','class'],answer:'where I study after class',tip:'Relative clause: where describes a place.'},
+{before:'',after:'.',words:['If','you','practice','daily','your','writing','will','improve'],answer:'If you practice daily your writing will improve',tip:'Conditional clause: If + subject + verb.'},
+{before:'',after:'.',words:['I','believe','that','regular','practice','builds','confidence'],answer:'I believe that regular practice builds confidence',tip:'Use that after verbs such as believe, think, and know.'},
+{before:'The notes',after:'are for the next lesson.',words:['on','the','desk'],answer:'on the desk',tip:'Prepositional phrase: on the desk.'},
+{before:'Do you know',after:'?',words:['when','the','writing','class','begins'],answer:'when the writing class begins',tip:'Indirect question: use statement word order after when.'},
+{before:'She asked us',after:'the final draft.',words:['when','we','should','submit'],answer:'when we should submit',tip:'Indirect question: subject comes before the verb.'}
+];
+function render(){const q=qs[current];document.getElementById('questionLead').textContent='Question '+(current+1)+' of '+qs.length+' · '+q.tip;document.getElementById('sentenceBefore').textContent=q.before;document.getElementById('sentenceAfter').textContent=q.after;slots.replaceChildren();bank.replaceChildren();selected=null;q.words.forEach((_,i)=>{const s=document.createElement('span');s.className='sentence-slot';s.dataset.index=i;s.ondragover=e=>e.preventDefault();s.ondrop=e=>{e.preventDefault();const x=document.getElementById(e.dataTransfer.getData('text/plain'));if(x)place(x,s)};s.onclick=()=>{if(selected)place(selected,s);else if(s.firstElementChild)bank.appendChild(s.firstElementChild)};slots.appendChild(s)});q.words.forEach((word,i)=>{const b=document.createElement('button');b.type='button';b.id='word-'+i;b.className='word-chip';b.textContent=word;b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',b.id);b.onclick=()=>{document.querySelectorAll('.word-chip').forEach(x=>x.classList.remove('selected'));selected=b;b.classList.add('selected')};bank.appendChild(b)});document.getElementById('nextSentence').textContent=current===qs.length-1?'Restart questions':'Next question';out.textContent='Build the sentence using the word bank.'}
+function place(word,slot){if(slot.firstElementChild)bank.appendChild(slot.firstElementChild);if(word.parentElement.classList.contains('sentence-slot'))word.parentElement.replaceChildren();slot.appendChild(word);word.classList.remove('selected');selected=null}
+bank.ondragover=e=>e.preventDefault();bank.ondrop=e=>{e.preventDefault();const b=document.getElementById(e.dataTransfer.getData('text/plain'));if(b)bank.appendChild(b)};
+document.getElementById('checkSentence').onclick=()=>{const q=qs[current],answer=Array.from(slots.children).map(s=>s.textContent.trim()).join(' ');if(Array.from(slots.children).some(s=>!s.firstElementChild)){out.textContent='Fill every blank first.';return}if(answer.toLowerCase()===q.answer.toLowerCase()){out.textContent='Correct! '+q.before+' '+answer+' '+q.after;const key='quillio-progress',p=JSON.parse(localStorage.getItem(key)||'{"completed":0,"sum":0,"streak":0}'),today=new Date().toLocaleDateString('en-CA');if(p.lastDate!==today){const y=new Date();y.setDate(y.getDate()-1);p.streak=p.lastDate===y.toLocaleDateString('en-CA')?p.streak+1:1;p.lastDate=today}p.completed++;p.sum+=4;localStorage.setItem(key,JSON.stringify(p))}else out.textContent='Not quite. '+q.tip+' Try again.'};
+document.getElementById('nextSentence').onclick=()=>{current=(current+1)%qs.length;render()};render();
+})();
+</script>
+<script>const current=(location.pathname.split('/').pop()||'index.html');document.querySelectorAll('.nav a[data-page]').forEach(a=>{if(a.dataset.page===current)a.setAttribute('aria-current','page')});</script>
+<script>
+function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('quillio-theme',theme);document.querySelectorAll('.brand-logo').forEach(img=>img.src=theme==='dark'?'quillio-logo-dark.png':'quillio-logo.png');const b=document.getElementById('modeToggle');if(b){b.textContent=theme==='dark'?'☀':'☾';b.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode')}}function toggleMode(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}setTheme(localStorage.getItem('quillio-theme')||'light');
+</script><script>
+(function(){
+const pairs=[['أنتِ','أنت'],['عبّري','عبّر'],['أجيبي','أجب'],['اذهبي','اذهب'],['اختاري','اختر'],['ابدئي','ابدأ'],['تدربي','تدرب'],['تدرّبي','تدرّب'],['استمعي','استمع'],['اكتبي','اكتب'],['تابعي','تابع'],['ركزي','ركز'],['عدّلي','عدّل'],['عدلي','عدل'],['جاهزة','جاهز'],['مستمرة','مستمر'],['ماشية','ماشي'],['تحلمي','تحلم'],['بتحلمي','بتحلم'],['هتوصلي','هتوصل'],['وتوصلي','وتوصل'],['توصلي','توصل'],['هتقدري','هتقدر'],['كمّلي','كمّل'],['كملي','كمل'],['أهلًا، أحمد','أهلًا، أحمد'],['صباح الإنجاز يا أحمد','صباح الإنجاز يا أحمد'],['مرحبًا يا أحمد','مرحبًا يا أحمد'],['أنتِ','أنت'],['عبّري','عبّر'],['أجيبي','أجب'],['اذهبي','اذهب'],['Hi, Ahmed','Hi, Ahmed'],['Good morning, Ahmed','Good morning, Ahmed'],['👩🏻‍🎓','🎓']];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.parentElement.closest('script,style,select'))continue;let v=n.nodeValue;for(const [f,m] of pairs)v=v.split(f).join(m);n.nodeValue=v}
+localStorage.setItem('quillio-gender','male');
+})();
+</script><script>(function(){const p=JSON.parse(localStorage.getItem('quillio-progress')||'{"completed":0,"sum":0,"streak":0}');const a=document.querySelector('[data-completed]'),b=document.querySelector('[data-average]'),s=document.querySelector('[data-streak]'),r=document.querySelector('.ring span'),ring=document.querySelector('.ring');if(a)a.textContent=p.completed;if(b)b.textContent=p.completed?(p.sum/p.completed).toFixed(1):'0.0';if(s)s.textContent=p.streak?(document.documentElement.lang==='en'?p.streak+' days':p.streak+' يوم'):(document.documentElement.lang==='en'?'Start your first practice':'ابدأ أول تدريب');const score=p.completed?p.sum/p.completed:0;if(r)r.textContent=score.toFixed(1)+' / 6';if(ring)ring.style.background='conic-gradient(var(--teal) 0 '+Math.min(100,score/6*100)+'%,#e8efed '+Math.min(100,score/6*100)+'% 100%)';document.querySelectorAll('.skill').forEach((el,i)=>{const pct=i===3?Math.min(100,p.completed*5):0,bar=el.querySelector('.bar i'),label=el.querySelector('.skillfoot b'),count=el.querySelector('.skilltop .muted');if(bar)bar.style.width=pct+'%';if(label)label.textContent=pct+'٪';if(count)count.textContent=document.documentElement.lang==='en'?(p.completed&&i===3?p.completed+' practices':'0 practices'):(p.completed&&i===3?p.completed+' تدريب':'0 تدريب')})})()</script><script></script><script>(()=>{const f=()=>{const e=document.querySelector('.intro .eyebrow');if(e)e.textContent=new Date().toLocaleDateString(document.documentElement.lang==='en'?'en-US':'ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};f();document.addEventListener('click',()=>setTimeout(f,0))})();</script><style>
+.card,.skill,.tile{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover,.skill:hover,.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px #087f782e;border-color:var(--teal)!important}
+.cta:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 26px #0006;background:#fff}
+.nav a:first-child:not([aria-current]){color:inherit}
+.writing-area .drop-slot{min-width:26px!important;width:auto;padding:0 4px!important}
+.dd{position:relative;margin-top:8px;text-align:left}.writing-area .dd button{width:100%;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.writing-area .dd-list{position:absolute;z-index:5;left:0;right:0;margin-top:6px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px #0003}
+.writing-area .dd-list button{border:0}.writing-area .dd-list button:hover{background:var(--teal);color:#fff}
+@media(max-width:600px){.top{flex-wrap:wrap!important;height:auto!important;gap:8px}.nav{order:3;width:100%!important;max-width:100%;overflow-x:auto}}
+</style><script>if(typeof T!=='undefined'){T.push(['ابدأ أول تدريب','Start your first practice'],[' يوم',' days']);if(localStorage.getItem('quillio-language')==='en')setLanguage(true)}</script></body></html>
+
+
+
+
+
+
 
