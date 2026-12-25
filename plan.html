@@ -28,7 +28,7 @@ const el=(t,x,p,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const onLang=f=>{f();new MutationObserver(f).observe(document.documentElement,{attributeFilter:['lang']})};
 
-const skills=[['القراءة','Reading'],['الاستماع','Listening'],['الكتابة','Writing'],['التحدث','Speaking']];
+const skills=[['القراءة','Reading'],['الكتابة','Writing'],['الكلمات','Vocabulary'],['القواعد','Grammar']];
 function draw(){$('h').textContent=L('خطتك للامتحان','Your exam plan');$('d1').textContent=L('موعد الامتحان','Exam date');$('d2').textContent=L('دقايق المذاكرة في اليوم','Minutes per day');$('make').textContent=L('اعمل الخطة','Make my plan');
 const s=get('quillio-plan',null),R=$('result');R.textContent='';if(!s)return;$('date').value=s.date;$('min').value=s.min;
 const days=Math.ceil((new Date(s.date+'T00:00')-new Date().setHours(0,0,0,0))/864e5);if(!(days>0)){el('p',L('اختار تاريخ بعد النهارده.','Choose a date after today.'),R,'box');return}

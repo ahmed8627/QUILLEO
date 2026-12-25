@@ -58,3 +58,44 @@ function apply(){
 }
 apply();new MutationObserver(()=>setTimeout(apply,0)).observe(document.documentElement,{attributeFilter:['lang']});
 })();
+
+(()=>{
+const page=location.pathname.split('/').pop()||'index.html',hide=e=>{if(e)e.style.display='none'};
+function apply(){
+  const en=document.documentElement.lang==='en',L=(a,e)=>en?e:a;
+  if(page==='index.html')document.querySelectorAll('#home div, #home li').forEach(x=>{if(x.children.length<4&&x.textContent.length<90&&/Campus conversation|محادثة في الحرم/.test(x.textContent))hide(x)});
+  if(page==='index.html')document.querySelectorAll('#home main > div > section:nth-of-type(2) > article').forEach(a=>{if(/🎧|🎙/.test(a.textContent))hide(a)});
+  if(page==='progress.html'||page==='study-plan.html')document.querySelectorAll('article p, article div').forEach(x=>{if(x.children.length<3&&/^\s*(Listening|Speaking|الاستماع|التحدث)(\s*·.*)?\s*$/.test(x.textContent))hide(x)});
+  if(page==='training.html'){
+    const all=[...document.querySelectorAll('article')];hide(all[2]);const a=all[1];if(!a)return;
+    a.dataset.own='1';a.textContent='';
+    const add=(t,x,p)=>{const n=document.createElement(t);n.textContent=x;p.append(n);return n};
+    add('h2','🧠 '+L('الحفظ','Memorize'),a);add('p',L('الكلمات والتعبيرات والقواعد.','Words, idioms and grammar.'),a);
+    [['vocabulary','الكلمات','Vocabulary'],['idioms','التعبيرات','Idioms'],['grammar','القواعد','Grammar']].forEach(([f,ar,e])=>{const d=add('div','',a);d.className='tile';add('b',L(ar,e),d);add('p','',d);const l=add('a',L('ابدأ','Start'),d);l.className='btn';l.href=f+'.html'});
+  }
+}
+apply();setTimeout(apply,300);new MutationObserver(()=>setTimeout(apply,0)).observe(document.documentElement,{attributeFilter:['lang']});
+})();
+
+(()=>{
+const file=location.pathname.split('/').pop()||'index.html';
+const page=['progress','study-plan','reading','vocabulary'].find(n=>file===n+'.html');
+const css=document.createElement('style');css.textContent=`
+[data-listening],[data-speaking],[data-listening]+.bar,[data-speaking]+.bar{display:none!important}
+.pg input.blank{width:6.5ch;font:inherit;line-height:1.3;height:auto;padding:0 3px;margin:0 1px;border:0;border-bottom:2px solid var(--teal);border-radius:4px 4px 0 0;background:#8882}`;
+if(page==='vocabulary')css.textContent+=`
+#pg h2{font-size:2.1rem;margin:10px 0}#pg .box{padding:26px}
+#pg .box h2~p{font-size:1.2rem;line-height:1.9;max-width:36em;margin:16px 0;padding:14px 18px;background:#8881;border-radius:12px}
+#pg .box h2~p:last-of-type{border-left:4px solid var(--teal);font-style:normal!important}`;
+document.head.append(css);
+if(page!=='study-plan')return;
+function apply(){
+  const en=document.documentElement.lang==='en',L=(a,e)=>en?e:a,cards=document.querySelectorAll('article');
+  const tile=cards[0]?.querySelectorAll('.tile')[1];
+  if(tile){tile.dataset.own='1';tile.innerHTML='<b></b><p></p>';tile.children[0].textContent='▶ '+L('تمرين قراءة','Reading exercise');tile.children[1].textContent=L('قراءة · ١٥ دقيقة','Reading · 15 min')}
+  const c=cards[2];if(!c)return;c.dataset.own='1';c.textContent='';
+  const h=document.createElement('h2');h.textContent=L('تقسيم وقتك المقترح','Suggested time breakdown');c.append(h);
+  [['القراءة','Reading',30],['الكتابة','Writing',30],['الكلمات','Vocabulary',20],['التعبيرات','Idioms',10],['القواعد','Grammar',10]].forEach(([a,e,v])=>{const d=document.createElement('div');d.className='tile';d.textContent=L(a,e)+' · '+v+L('٪','%');d.insertAdjacentHTML('beforeend','<div class="bar"><i style="width:'+v+'%"></i></div>');c.append(d)});
+}
+apply();new MutationObserver(()=>setTimeout(apply,0)).observe(document.documentElement,{attributeFilter:['lang']});
+})();
