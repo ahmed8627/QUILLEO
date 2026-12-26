@@ -129,3 +129,20 @@ function apply(){
 }
 apply();setTimeout(apply,400);new MutationObserver(()=>setTimeout(apply,20)).observe(document.documentElement,{attributeFilter:['lang']});
 })();
+
+(()=>{
+// home: vocabulary + idioms card, and a grammar card
+function apply(){
+  const box=document.querySelector('#home main > div > section.skills');if(!box)return;
+  const en=document.documentElement.lang==='en',L=(a,e)=>en?e:a;
+  box.querySelectorAll('.memo').forEach(x=>x.remove());
+  [['🧠','الكلمات والتعبيرات','Vocabulary & idioms',[['vocabulary','الكلمات','Vocabulary'],['idioms','التعبيرات','Idioms']]],['📐','القواعد','Grammar',[['grammar','ابدأ','Start']]]].forEach(([icon,ar,e,links])=>{
+    const a=document.createElement('article');a.className='skill memo';a.dataset.own='1';
+    a.innerHTML='<div class="skilltop"><span class="ico write"></span></div><h3></h3><p style="display:flex;gap:14px;flex-wrap:wrap"></p>';
+    a.querySelector('.ico').textContent=icon;a.querySelector('h3').textContent=L(ar,e);
+    links.forEach(([f,x,y])=>{const l=document.createElement('a');l.href=f+'.html';l.textContent=L(x+' ←',y+' →');l.style.cssText='font-weight:700;color:var(--teal)';a.querySelector('p').append(l)});
+    box.append(a);
+  });
+}
+apply();new MutationObserver(()=>setTimeout(apply,0)).observe(document.documentElement,{attributeFilter:['lang']});
+})();

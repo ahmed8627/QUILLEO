@@ -35,8 +35,8 @@ function word(){P.textContent='';const x=VOCAB[u],w=x.w[i];btn(L('كل الوح�
 const a=el('a','🔍 Cambridge Dictionary',c);a.href='https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(w.w);a.target='_blank';a.rel='noopener';
 el('p',w.p+': '+w.d,c);el('p',w.e,c).style.fontStyle='italic';
 btn(L('اتدرب على الأسئلة','Practice questions'),c,function(){this.hidden=true;quiz(w)})}
-function quiz(w){let left=w.q.length;w.q.forEach((q,k)=>{const c=el('div','',P,'box');c.dir='ltr';el('b',q[0],c);const note=el('p','');q[1].forEach((o,j)=>{const b=btn(o,c,()=>{if(j!==q[2]){note.textContent=L('حاول تاني','Try again');return}note.textContent='✅';c.querySelectorAll('button').forEach(z=>z.disabled=true);if(!--left)finish()});b.style.display='block'});c.append(note)})}
-function finish(){done[u+'-'+i]=1;set('quillio-words',done);const last=i+1>=VOCAB[u].w.length;btn(last?L('خلصت الوحدة','Unit finished'):L('الكلمة التالية','Next word'),P,()=>{if(last)units();else{i++;word()}})}
+function quiz(w){let left=w.q.length;w.q.forEach((q,k)=>{const c=el('div','',P,'box');c.dir='ltr';el('b',q[0],c);const note=el('p','');q[1].forEach((o,j)=>{const b=btn(o,c,()=>{if(j!==q[2]){note.textContent=L('حاول تاني','Try again');return}note.textContent='✅';c.querySelectorAll('button').forEach(z=>z.disabled=true);if(!--left)finish()});b.style.display='block'});c.append(note)});const last=i+1>=VOCAB[u].w.length;btn(last?L('خلصت الوحدة','Unit finished'):L('الكلمة التالية ←','Next word →'),P,()=>{if(last)units();else{i++;word();scrollTo(0,0)}})}
+function finish(){done[u+'-'+i]=1;set('quillio-words',done)}
 onLang(()=>{u===null?units():word()});})();</script><style>
 .card,.skill,.tile{transition:transform .2s,box-shadow .2s,border-color .2s}
 .card:hover,.skill:hover,.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px #087f782e;border-color:var(--teal)!important}
