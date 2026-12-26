@@ -99,3 +99,33 @@ function apply(){
 }
 apply();new MutationObserver(()=>setTimeout(apply,0)).observe(document.documentElement,{attributeFilter:['lang']});
 })();
+
+(()=>{
+const file=location.pathname.split('/').pop()||'index.html';
+const css=document.createElement('style');css.textContent='.pg .plans .box,.calc{transition:transform .2s,box-shadow .2s,border-color .2s}.pg .plans .box:hover,.calc:hover{transform:translateY(-4px);box-shadow:0 12px 28px #087f782e;border-color:var(--teal)!important}.calc{align-self:start}.calc .ch{display:flex;justify-content:space-between}.calc .pill{border-radius:99px;padding:6px 16px;font-weight:800}.calc .dark{background:#14244a;color:#fff}.calc .lime{background:#b5da00;color:#14244a}.calc .cb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px;margin-top:28px}.calc .ring{width:170px;height:170px;border-radius:50%;display:grid;place-items:center}.calc .ring>div{width:136px;height:136px;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center}.calc .ring b{font-size:3.2rem;line-height:1.1}.calc .rows{flex:1;min-width:250px}.calc label{display:grid;grid-template-columns:6em 1fr 2em;align-items:center;gap:10px;margin:14px 0;font-weight:700}.calc label b{text-align:right}.calc input[type=range]{appearance:none;width:100%;height:14px;border-radius:99px;margin:0;cursor:pointer}.calc input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #14244a}.calc input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #14244a}';document.head.append(css);
+if(file!=='training.html')return;
+const vals={};
+function apply(){
+  const en=document.documentElement.lang==='en',L=(a,e)=>en?e:a,A=document.querySelectorAll('article:not(.calc)');
+  document.querySelectorAll('.strat,.calc').forEach(x=>x.remove());
+  [[A[0],'reading'],[A[3],'writing']].forEach(([c,k])=>{if(!c)return;const d=document.createElement('div');d.className='tile strat';d.dataset.own='1';d.innerHTML='<b></b><p></p><a class="btn"></a>';d.children[0].textContent=k==='reading'?L('استراتيجيات القراءة','Reading strategies'):L('استراتيجيات الكتابة','Writing strategies');d.children[2].textContent=L('ذاكر','Study');d.children[2].href='strategies.html#'+k;c.append(d)});
+  if(!A[0])return;const c=document.createElement('article');c.className='card calc';c.dataset.own='1';c.dir='ltr';
+  const S=[['القراءة','Reading','#2f6bff'],['الاستماع','Listening','#2a4be8'],['الكتابة','Writing','#6437ea'],['التحدث','Speaking','#b5da00']];
+  c.innerHTML='<div class="ch"><span class="pill dark">TOEFL iBT 2026</span><span class="pill lime"></span></div><div class="cb"><div class="ring"><div><b></b><small></small></div></div><div class="rows"></div></div>';
+  const $=q=>c.querySelector(q);
+  const calc=()=>{const v=S.map((x,i)=>vals[i]??4),o=Math.round(v.reduce((a,b)=>a+b)/4*2)/2;$('.ring b').textContent=o;$('.ring small').textContent=L('من 6','out of 6');$('.ring').style.background='conic-gradient(#2f6bff '+o/6*360+'deg,#e8eefc 0)';$('.lime').textContent='CEFR '+(o>=6?'C2':o>=5?'C1':o>=4?'B2':o>=3?'B1':o>=2?'A2':'A1')};
+  S.forEach(([a,e,col],i)=>{const l=document.createElement('label');l.innerHTML='<span></span><input type="range" min="1" max="6" step="0.5"><b></b>';const[n,r,val]=l.children;n.textContent=L(a,e);n.dir='auto';r.value=vals[i]??4;const paint=()=>{val.textContent=r.value;r.style.background='linear-gradient(90deg,'+col+' '+r.value/6*100+'%,#e8eefc 0)'};r.oninput=()=>{vals[i]=+r.value;paint();calc()};paint();$('.rows').append(l)});
+  calc();A[0].parentElement.append(c);
+}
+apply();new MutationObserver(()=>setTimeout(apply,10)).observe(document.documentElement,{attributeFilter:['lang']});
+})();
+
+(()=>{
+// English mode: no Arabic characters left in the header or percentages
+function apply(){
+  if(document.documentElement.lang!=='en')return;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(n.parentElement.closest('script,style'))continue;if(n.nodeValue.trim()==='عربي')n.nodeValue='AR';else if(n.nodeValue.includes('٪'))n.nodeValue=n.nodeValue.replace(/٪/g,'%')}
+}
+apply();setTimeout(apply,400);new MutationObserver(()=>setTimeout(apply,20)).observe(document.documentElement,{attributeFilter:['lang']});
+})();

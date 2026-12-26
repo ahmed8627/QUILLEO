@@ -23,11 +23,22 @@ T.push(['الكلي','Overall'],['ابدئي','Start'],['مساحة','Practice s
 const originals=new WeakMap();function setLanguage(en){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,[data-own]')||['language','langToggle'].includes(n.parentElement.id))continue;if(!originals.has(n))originals.set(n,n.nodeValue);let v=originals.get(n);for(const [a,b] of T)v=en?v.split(a).join(b):v.split(b).join(a);v=en?v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)):v.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);n.nodeValue=v}document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';const b=document.getElementById('language')||document.getElementById('langToggle');if(b)b.textContent=en?'عربي':'EN';localStorage.setItem('quillio-language',en?'en':'ar')}
 function flip(){setLanguage(document.documentElement.lang==='ar')}function toggleLanguage(){setLanguage(document.documentElement.lang==='ar')}if(localStorage.getItem('quillio-language')==='en')setLanguage(true);</script><script>
 function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('quillio-theme',theme);document.querySelectorAll('.brand-logo').forEach(img=>img.src=theme==='dark'?'quillio-logo-dark.png':'quillio-logo.png');const b=document.getElementById('modeToggle');if(b){b.textContent=theme==='dark'?'☀':'☾';b.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode')}}function toggleMode(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}setTheme(localStorage.getItem('quillio-theme')||'light');
-</script><script>(()=>{const L=(a,e)=>document.documentElement.lang==='en'?e:a,$=id=>document.getElementById(id);
+</script><style>.pg button.opt{display:block;width:100%;text-align:start;background:var(--paper);color:var(--ink);border:1px solid var(--line)}.pg button.opt:disabled{opacity:.85}.pg p,.pg li{line-height:1.9}.pg .ex{direction:ltr;text-align:left;border-left:4px solid var(--teal);padding:8px 14px}</style><script src="idioms-data.js"></script><script>(()=>{const L=(a,e)=>document.documentElement.lang==='en'?e:a,P=document.getElementById('pg');
 const el=(t,x,p,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;p&&p.append(n);return n};
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const btn=(t,p,f)=>{const b=el('button',t,p);b.onclick=f;return b};
 const onLang=f=>{f();new MutationObserver(f).observe(document.documentElement,{attributeFilter:['lang']})};
-onLang(()=>{const P=$('pg');P.textContent='';el('h2',L('التعبيرات (Idioms)','Idioms'),P);el('p',L('المحتوى لسه بيتجهز.','Content is coming soon.'),P,'box')});})();</script><style>
+const li=()=>document.documentElement.lang==='en'?0:1,tx=v=>Array.isArray(v)?v[li()]:v;
+function quiz(qs,box){let ok=0,left=qs.length;const score=el('b','');qs.forEach(q=>{const c=el('div','',box,'box');c.dir='auto';el('b',tx(q[0]),c);const opts=tx(q[1]).map((o,j)=>[o,j===q[2]]).sort(()=>Math.random()-.5),all=[];opts.forEach(([o,right])=>{const b=btn(o,c,()=>{all.forEach(([z,r,t])=>{z.disabled=true;if(r)z.textContent='✅ '+t});if(right)ok++;else b.textContent='❌ '+o;if(q[3])el('p',tx(q[3]),c).dir='auto';if(!--left)score.textContent=L('النتيجة: ','Score: ')+ok+' / '+qs.length});b.className='opt';b.dir='auto';all.push([b,right,o])})});box.append(score)}
+
+
+let i=null,pg=0,test=false;
+const go=()=>{draw();scrollTo(0,0)};
+function draw(){P.textContent='';
+if(i===null){el('h2','Idioms',P);const G=el('div','',P,'plans');IDIOMS.slice(pg*20,pg*20+20).forEach((x,k)=>{const b=btn(x.w,G,()=>{i=pg*20+k;test=false;go()});b.className='opt';b.dir='ltr'});const n=Math.ceil(IDIOMS.length/20);if(pg)btn(L('السابق','Previous'),P,()=>{pg--;go()});el('span',' '+(pg+1)+' / '+n+' ',P);if(pg+1<n)btn(L('التالي','Next'),P,()=>{pg++;go()});el('p','Source: EAPFoundation.com academic idiom list',P).style.cssText='opacity:.6;font-size:13px'}
+else{const x=IDIOMS[i];btn(L('كل التعبيرات','All idioms'),P,()=>{i=null;go()});
+if(!test){const c=el('div','',P,'box');c.dir='ltr';el('h2',x.w,c);el('p',x.d,c,'ex');const l=el('a','🔍 Cambridge Dictionary',c);l.href='https://dictionary.cambridge.org/search/english/direct/?q='+encodeURIComponent(x.w);l.target='_blank';l.rel='noopener';btn(L('ابدأ التدريب','Start practice'),P,()=>{test=true;go()})}
+else{quiz(x.q,P);if(i+1<IDIOMS.length)btn(L('التعبير التالي','Next idiom'),P,()=>{i++;test=false;go()})}}}
+onLang(draw);})();</script><style>
 .card,.skill,.tile{transition:transform .2s,box-shadow .2s,border-color .2s}
 .card:hover,.skill:hover,.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px #087f782e;border-color:var(--teal)!important}
 .cta:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 26px #0006;background:#fff}
