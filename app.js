@@ -136,11 +136,12 @@ function apply(){
   const box=document.querySelector('#home main > div > section.skills');if(!box)return;
   const en=document.documentElement.lang==='en',L=(a,e)=>en?e:a;
   box.querySelectorAll('.memo').forEach(x=>x.remove());
-  [['🧠','الكلمات والتعبيرات','Vocabulary & idioms',[['vocabulary','الكلمات','Vocabulary'],['idioms','التعبيرات','Idioms']]],['📐','القواعد','Grammar',[['grammar','ابدأ','Start']]]].forEach(([icon,ar,e,links])=>{
-    const a=document.createElement('article');a.className='skill memo';a.dataset.own='1';
-    a.innerHTML='<div class="skilltop"><span class="ico write"></span></div><h3></h3><p style="display:flex;gap:14px;flex-wrap:wrap"></p>';
-    a.querySelector('.ico').textContent=icon;a.querySelector('h3').textContent=L(ar,e);
-    links.forEach(([f,x,y])=>{const l=document.createElement('a');l.href=f+'.html';l.textContent=L(x+' ←',y+' →');l.style.cssText='font-weight:700;color:var(--teal)';a.querySelector('p').append(l)});
+  const n=k=>{try{return Object.keys(JSON.parse(localStorage.getItem(k))||{}).length}catch(e){return 0}};
+  [['🧠','الكلمات والتعبيرات','Vocabulary & idioms',[['vocabulary','الكلمات','Vocabulary',n('quillio-words'),400],['idioms','التعبيرات','Idioms',n('quillio-idioms'),170]]],['📐','القواعد','Grammar',[['grammar','القواعد','Grammar',n('quillio-grammar'),250]]]].forEach(([icon,ar,e,rows])=>{
+    const a=document.createElement('article');a.className='skill memo';a.dataset.own='1';a.style.cursor='pointer';a.onclick=ev=>{if(!ev.target.closest('a'))location.href=rows[0][0]+'.html'};
+    a.innerHTML='<div class="skilltop"><span class="ico write"></span><span class="muted"></span></div><h3></h3><small></small>';
+    a.querySelector('.ico').textContent=icon;a.querySelector('.muted').textContent=rows.reduce((t,r)=>t+r[3],0)+L(' تدريب',' practices');a.querySelector('h3').textContent=L(ar,e);if(rows.length>1)a.querySelector('small').remove();else a.querySelector('small').textContent=e;
+    rows.forEach(([f,x,y,done,total])=>{const pct=Math.round(done/total*100),d=document.createElement('a');d.href=f+'.html';d.style.cssText='display:block;color:inherit;text-decoration:none';d.innerHTML='<strong style="display:block;margin-top:10px;font-size:13px"></strong><div class="bar"><i></i></div><div class="skillfoot"><span></span><b></b></div>';d.querySelector('i').style.width=pct+'%';d.querySelector('strong').textContent=L(x,y);if(rows.length<2)d.querySelector('strong').remove();d.querySelector('span').textContent=L('تقدمك','Progress');d.querySelector('b').textContent=pct+L('٪','%');a.append(d)});
     box.append(a);
   });
 }
